@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroCare AI - AI-Powered Agriculture Assistant</title>
+  <meta name="description" content="AgroCare AI helps farmers detect crop diseases, analyze soil, get crop and fertilizer advice, check weather and irrigation plans - in English, Hindi and Telugu. Free and open source." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">🌾</span>
+        <span class="brand-name">AgroCare <span class="brand-ai">AI</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#tech">Tech</a>
+        <a href="#team">Team</a>
+        <a href="#download" class="btn btn-sm btn-primary">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Free &amp; Open Source</span>
+        <h1>Smart farming decisions for every farmer</h1>
+        <p class="hero-sub">
+          AgroCare AI helps you detect crop diseases from a photo, understand your soil,
+          pick the right crop, plan irrigation and fertilizer, and check the weather -
+          in <strong>English, Hindi and Telugu</strong>. Works on the web and offline on Android.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/tejaswi3487-byte/Agripilot-AI" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+          <a href="#features" class="btn btn-outline">See features</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">39</span><span class="stat-label">Disease classes</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Languages</span></div>
+          <div class="stat"><span class="stat-num">12</span><span class="stat-label">App pages</span></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mock">
+          <div class="phone-screen">
+            <div class="scan-card">
+              <div class="scan-leaf">🍃</div>
+              <div class="scan-result">
+                <div class="scan-title">Tomato Late Blight</div>
+                <div class="scan-conf">99.98% confidence</div>
+                <div class="scan-bar"><span style="width:99.98%"></span></div>
+                <div class="scan-advice">Cause: fungal pathogen. Treatment: remove affected leaves, apply copper fungicide.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>What is AgroCare AI?</h2>
+        <p>A free, open-source farming assistant built for real farmers.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>What it is</h3>
+          <p>
+            AgroCare AI is a web and Android application that puts an AI crop doctor in your pocket.
+            It uses a real on-device TensorFlow Lite model trained on the PlantVillage dataset to
+            identify plant diseases from a single photo. There are no fake or random results:
+            if the photo is unclear, it says so.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>What it solves</h3>
+          <ul class="solve-list">
+            <li>Farmers cannot always reach an expert in time; the app gives instant disease checks.</li>
+            <li>Soil and crop advice is scattered; the app brings soil analysis, crop and fertilizer guidance together.</li>
+            <li>Language barriers; the app speaks English, Hindi and Telugu.</li>
+            <li>Poor connectivity; the Android app works offline with the model on the phone.</li>
+            <li>Weather surprises; real forecasts drive irrigation advice.</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <h3>Who it is for</h3>
+          <p>
+            Small and marginal farmers, students, researchers and anyone who wants honest,
+            data-driven farming help. Built as a college project by a small team, and shared freely.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Features</h2>
+        <p>Every feature is real and working - no dummy buttons.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔬</div>
+          <h3>AI disease detection</h3>
+          <p>Real TensorFlow Lite model (PlantVillage). Photo quality is checked; blurry or non-leaf photos are rejected instead of guessing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Soil analysis</h3>
+          <p>Enter soil values and get a clear health report with pH, nutrients and improvement tips.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h3>Crop recommendation</h3>
+          <p>Suggests suitable crops from soil type, season and region using transparent rules.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌤️</div>
+          <h3>Live weather</h3>
+          <p>Real forecasts from Open-Meteo. If the service is down, the app says so instead of showing fake data.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💧</div>
+          <h3>Irrigation planning</h3>
+          <p>Water schedules based on crop, soil and weather, with clear reasons.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧪</div>
+          <h3>Fertilizer advice</h3>
+          <p>Nutrient guidance with dosage and timing, explained simply.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Dashboard &amp; history</h3>
+          <p>Track scans, soil reports and crop advice over time in one place.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Multilingual</h3>
+          <p>Full UI in English, Hindi and Telugu with simple language.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Android, offline-first</h3>
+          <p>Voice control (TTS/STT), on-device model download, works without internet.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure accounts</h3>
+          <p>PBKDF2 password hashing and cookie sessions. Your data stays yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>From photo to advice in four steps.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Capture</h3>
+          <p>Take or upload a clear photo of a single leaf.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Check quality</h3>
+          <p>The app checks blur, background and leaf presence before guessing.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Detect</h3>
+          <p>The AI model runs on-device (or server) and returns the disease with confidence.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Act</h3>
+          <p>Get causes and treatment, plus soil, crop, water and fertilizer advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section section-alt" id="tech">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tech stack</h2>
+        <p>Built with free and open tools.</p>
+      </div>
+      <div class="tech-grid">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">HTML / CSS / JS</span>
+        <span class="tech-chip">TensorFlow Lite</span>
+        <span class="tech-chip">PlantVillage model</span>
+        <span class="tech-chip">SQLite</span>
+        <span class="tech-chip">Open-Meteo API</span>
+        <span class="tech-chip">Kotlin (Android)</span>
+        <span class="tech-chip">PBKDF2 auth</span>
+      </div>
+      <p class="tech-note">
+        Detection uses test-time augmentation (original + flips) and a 0.60 confidence threshold.
+        Wheat is not in the PlantVillage model, so the app does not pretend to detect wheat diseases.
+      </p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our team</h2>
+        <p>Built by students of Anil Neerukonda Institute.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">T</div>
+          <h3>Tejaswi</h3>
+          <p class="team-role">Database design &amp; data</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <h3>Asha Jyothi</h3>
+          <p class="team-role">Frontend &amp; UI design</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">H</div>
+          <h3>Hashini</h3>
+          <p class="team-role">Backend &amp; AI integration</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">Hi</div>
+          <h3>Himathanaya</h3>
+          <p class="team-role">Testing &amp; documentation</p>
+        </div>
+      </div>
+      <p class="team-note">Roles can be edited in <code>index.html</code> if needed.</p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section section-alt" id="download">
+    <div class="container download-box">
+      <div>
+        <h2>Get started</h2>
+        <p>Run the web app locally, or build the Android app from the repository.</p>
+      </div>
+      <div class="download-actions">
+        <a href="https://github.com/tejaswi3487-byte/Agripilot-AI" target="_blank" rel="noopener" class="btn btn-primary">Open main repository</a>
+        <a href="https://github.com/tejaswi3487-byte/Agripilot-AI#readme" target="_blank" rel="noopener" class="btn btn-outline">Read the README</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">🌾</span>
+        <span>AgroCare AI</span>
+      </div>
+      <p class="footer-text">Free and open source. Built with care for farmers.</p>
+      <div class="footer-links">
+        <a href="https://github.com/tejaswi3487-byte/Agripilot-AI" target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">Back to top</a>
+      </div>
+      <p class="footer-copy">© 2026 AgroCare AI team. Anil Neerukonda Institute.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
