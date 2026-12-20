@@ -1,5 +1,12 @@
 # CREDITS
 
+## Team
+
+- **Tejaswi** — Database design and data.
+- **Asha Jyothi** — Frontend and UI design.
+- **Hashini** — Backend and AI integration.
+- **Himathanaya** — Testing and documentation.
+
 ## Data and content
 
 - **PlantVillage dataset** — 38 crop disease classes used for `labels.txt` and `diseases.json`.

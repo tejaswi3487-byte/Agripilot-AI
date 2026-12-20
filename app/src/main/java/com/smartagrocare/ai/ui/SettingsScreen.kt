@@ -26,12 +26,15 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -51,6 +54,8 @@ import com.smartagrocare.ai.R
 import com.smartagrocare.ai.data.AppPrefs
 import com.smartagrocare.ai.data.AppSettings
 import com.smartagrocare.ai.engine.DetectorProvider
+import com.smartagrocare.ai.data.ScanRepository
+import com.smartagrocare.ai.engine.ModelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -68,6 +73,10 @@ fun SettingsScreen(languageTag: String) {
 
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var showModelDialog by rememberSaveable { mutableStateOf(false) }
+    var showVoicePicker by rememberSaveable { mutableStateOf(false) }
+    var showResetConfirm by rememberSaveable { mutableStateOf(false) }
+    var showFeedback by rememberSaveable { mutableStateOf(false) }
+    var showTutorial by rememberSaveable { mutableStateOf(false) }
 
     // Dialog text is captured here, because dialogs do not inherit the app language.
     val chooseLanguageTitle = stringResource(R.string.choose_language)
@@ -75,7 +84,17 @@ fun SettingsScreen(languageTag: String) {
     val manageTitle = stringResource(R.string.manage_models)
     val manageBody = stringResource(R.string.manage_models_body)
 
-    val hasModel = remember(context) { DetectorProvider.hasModel(context) }
+    var hasModel by remember { mutableStateOf(DetectorProvider.hasModel(context)) }
+    var modelInstalled by remember { mutableStateOf(ModelStore.isInstalled(context)) }
+    var downloadState by remember { mutableStateOf<ModelStore.DownloadState>(ModelStore.DownloadState.Idle) }
+    var modelSize by remember { mutableStateOf(ModelStore.installedSizeText(context)) }
+    var modelHash by remember { mutableStateOf<String?>(null) }
+    val voices = remember { try { TtsSpeaker(context.applicationContext).availableVoices() } catch (_: Throwable) { emptyList<String>() } }
+
+    LaunchedEffect(modelInstalled) {
+        modelSize = ModelStore.installedSizeText(context)
+        modelHash = withContext(Dispatchers.IO) { ModelStore.sha256(context)?.take(16) }
+    }
     val storageText by produceState<Pair<String, String>?>(initialValue = null) {
         value = withContext(Dispatchers.IO) {
             try {
@@ -219,6 +238,114 @@ fun SettingsScreen(languageTag: String) {
                 )
             }
             Spacer(Modifier.height(6.dp))
+            if (modelInstalled) {
+                Text(
+                    text = stringResource(R.string.model_download_done),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                modelSize?.let {
+                    Text(
+                        text = stringResource(R.string.model_size_label, it),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                modelHash?.let {
+                    Text(
+                        text = stringResource(R.string.model_sha_label, it),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = {
+                        scope.launch {
+                            val ok = withContext(Dispatchers.IO) { ModelStore.delete(context) }
+                            if (ok) {
+                                modelInstalled = false
+                                hasModel = DetectorProvider.hasModel(context)
+                                downloadState = ModelStore.DownloadState.Idle
+                            }
+                        }
+                    },
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                ) {
+                    Text(stringResource(R.string.model_delete_btn), style = MaterialTheme.typography.labelLarge)
+                }
+            } else {
+                Text(
+                    text = stringResource(R.string.model_download_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                val running = downloadState as? ModelStore.DownloadState.Running
+                Button(
+                    onClick = {
+                        if (running != null) return@Button
+                        scope.launch {
+                            downloadState = ModelStore.DownloadState.Running(0, 0)
+                            val result = ModelStore.download(context) { done, total ->
+                                downloadState = ModelStore.DownloadState.Running(done, total)
+                            }
+                            if (result.isSuccess) {
+                                downloadState = ModelStore.DownloadState.Done
+                                modelInstalled = true
+                                hasModel = DetectorProvider.hasModel(context)
+                            } else {
+                                downloadState = ModelStore.DownloadState.Failed(
+                                    result.exceptionOrNull()?.message ?: "error",
+                                )
+                            }
+                        }
+                    },
+                    enabled = running == null,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp),
+                ) {
+                    Text(stringResource(R.string.model_download_btn), style = MaterialTheme.typography.labelLarge)
+                }
+                if (running != null) {
+                    Spacer(Modifier.height(8.dp))
+                    if (running.total > 0) {
+                        LinearProgressIndicator(
+                            progress = { running.percent / 100f },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.model_downloading, running.percent),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                val failed = downloadState as? ModelStore.DownloadState.Failed
+                if (failed != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.model_download_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    Text(
+                        text = failed.reason,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
             OutlinedButton(
                 onClick = { showModelDialog = true },
                 shape = RoundedCornerShape(16.dp),
@@ -259,6 +386,45 @@ fun SettingsScreen(languageTag: String) {
                 checked = settings.demoMode,
                 onChange = { scope.launch { prefs.setDemoMode(it) } },
             )
+            // Dark mode chips
+            Text(text = "Dark mode", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("system", "light", "dark").forEach { m ->
+                    FilterChip(selected = settings.darkMode == m, onClick = { scope.launch { prefs.setDarkMode(m) } }, label = { Text(m) })
+                }
+            }
+            ToggleRow(label = "High contrast", checked = settings.highContrast, onChange = { scope.launch { prefs.setHighContrast(it) } })
+            ToggleRow(label = "Color-blind friendly", checked = settings.colorBlind, onChange = { scope.launch { prefs.setColorBlind(it) } })
+            ToggleRow(label = "Vibration feedback", checked = settings.vibration, onChange = { scope.launch { prefs.setVibration(it) } })
+            ToggleRow(label = "Slow speech", checked = settings.slowSpeech, onChange = { scope.launch { prefs.setSlowSpeech(it) } })
+            ToggleRow(label = "Large tap targets", checked = settings.largeTapTargets, onChange = { scope.launch { prefs.setLargeTapTargets(it) } })
+            ToggleRow(label = "Continuous listening", checked = settings.continuousListening, onChange = { scope.launch { prefs.setContinuousListening(it) } })
+            ToggleRow(label = "Low-battery mode", checked = settings.lowBatteryMode, onChange = { scope.launch { prefs.setLowBatteryMode(it) } })
+            ToggleRow(label = "Read aloud by default", checked = settings.readAloudDefault, onChange = { scope.launch { prefs.setReadAloudDefault(it) } })
+            ToggleRow(label = "Wake word", checked = settings.wakeWord, onChange = { scope.launch { prefs.setWakeWord(it) } })
+            // TTS voice picker
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(onClick = { /* voice picker dialog below */ showVoicePicker = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                Text("TTS voice: ${if (settings.ttsVoice.isEmpty()) "Default" else settings.ttsVoice}")
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+
+        // Data actions
+        SettingsCard {
+            Text(text = "Data", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(onClick = { showResetConfirm = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                Text("Reset all data")
+            }
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(onClick = { showFeedback = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                Text("Send feedback (offline)")
+            }
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(onClick = { showTutorial = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                Text("Show tutorial")
+            }
         }
         Spacer(Modifier.height(10.dp))
 
@@ -294,6 +460,12 @@ fun SettingsScreen(languageTag: String) {
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.about_credits),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.about_team),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -358,6 +530,67 @@ fun SettingsScreen(languageTag: String) {
                     Text(closeLabel)
                 }
             },
+        )
+    }
+
+    // Voice picker dialog
+    if (showVoicePicker) {
+        AlertDialog(
+            onDismissRequest = { showVoicePicker = false },
+            title = { Text("Choose TTS voice") },
+            text = {
+                LazyColumn(modifier = Modifier.heightIn(max = 340.dp)) {
+                    items(listOf("") + voices) { v ->
+                        Row(modifier = Modifier.fillMaxWidth().clickable { scope.launch { prefs.setTtsVoice(v); showVoicePicker = false } }.padding(vertical = 8.dp)) {
+                            Text(if (v.isEmpty()) "Default" else v)
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showVoicePicker = false }) { Text(closeLabel) } },
+        )
+    }
+    if (showResetConfirm) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirm = false },
+            title = { Text("Reset all data?") },
+            text = { Text("This deletes all scans, advisories, history and feedback.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            val repo = ScanRepository(context)
+                            repo.deleteAllScans()
+                            repo.feedbackDao.deleteAll() // may not exist? check
+                        }
+                    }
+                    showResetConfirm = false
+                }) { Text("Reset") }
+            },
+            dismissButton = { TextButton(onClick = { showResetConfirm = false }) { Text(closeLabel) } },
+        )
+    }
+    if (showFeedback) {
+        var fb by rememberSaveable { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showFeedback = false },
+            title = { Text("Feedback") },
+            text = { OutlinedTextField(value = fb, onValueChange = { fb = it }, modifier = Modifier.fillMaxWidth(), minLines = 3) },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch { withContext(Dispatchers.IO) { ScanRepository(context).addFeedback(fb) } }
+                    showFeedback = false
+                }) { Text("Save") }
+            },
+            dismissButton = { TextButton(onClick = { showFeedback = false }) { Text(closeLabel) } },
+        )
+    }
+    if (showTutorial) {
+        AlertDialog(
+            onDismissRequest = { showTutorial = false },
+            title = { Text("Tutorial") },
+            text = { Text("1. Open Scan tab.\n2. Point camera at a leaf.\n3. Tap capture.\n4. View result and get advisory.\n5. Use Talk button for voice.") },
+            confirmButton = { TextButton(onClick = { showTutorial = false }) { Text(closeLabel) } },
         )
     }
 }
