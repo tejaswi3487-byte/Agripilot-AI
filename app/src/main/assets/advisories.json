@@ -1,0 +1,166 @@
+{
+  "entries": {
+    "Tomato___Late_blight": {
+      "organic": {
+        "hi": ["संक्रमित पत्तियाँ और फल तुरंत तोड़कर खेत से दूर दबा दें या जला दें।", "पौधों के बीच हवा चलने दें; ऊपर से पानी न दें, जड़ के पास दें।", "नमी कम करने के लिए सुबह सिंचाई करें।"],
+        "en": ["Remove infected leaves and fruit at once. Bury or burn them away from the field.", "Let air move between plants. Water at the root, not on the leaves.", "Water in the morning to keep leaves dry."]
+      },
+      "chemical": {
+        "hi": ["बोर्डो मिश्रण 1% या तांबा आधारित फफूंदनाशक का छिड़काव करें।", "दवा की मात्रा और दोबारा छिड़काव का अंतर कृषि विज्ञान केंद्र (KVK) से पुष्टि करें।"],
+        "en": ["Spray Bordeaux mixture 1% or a copper-based fungicide.", "Confirm the dose and spray gap with your KVK."]
+      },
+      "prevention": {
+        "hi": ["रोग-रहित बीज/पौध तथा प्रतिरोधी किस्में चुनें।", "फसल चक्र अपनाएँ; खेत में फसल अवशेष न छोड़ें।", "मौसम नम रहे तो हफ्ते में एक बार पत्ते जाँचें।"],
+        "en": ["Use disease-free seed and resistant varieties.", "Follow crop rotation. Do not leave crop waste in the field.", "Check leaves once a week in humid weather."]
+      },
+      "warning": {
+        "hi": "यह रोग नम मौसम में तेजी से फैलता है; पड़ोसी पौधों को भी जाँचें। सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "This disease spreads fast in humid weather. Check nearby plants too. Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Tomato___Early_blight": {
+      "organic": {
+        "hi": ["नीचे की संक्रमित पत्तियाँ तोड़कर नष्ट करें।", "पौधों के बीच दूरी रखें और मल्चिंग करें ताकि मिट्टी का पानी पत्तों पर न छिटके।", "सुबह जड़ के पास सिंचाई करें।"],
+        "en": ["Remove and destroy infected lower leaves.", "Keep plant spacing and use mulch so soil water does not splash on leaves.", "Water at the root in the morning."]
+      },
+      "chemical": {
+        "hi": ["मैंकोज़ेब या तांबा आधारित फफूंदनाशक पर KVK से सलाह लें।", "दवा की मात्रा और छिड़काव का समय KVK से पुष्टि करें।"],
+        "en": ["Ask your KVK about mancozeb or a copper-based fungicide.", "Confirm the dose and spray timing with your KVK."]
+      },
+      "prevention": {
+        "hi": ["प्रतिरोधी किस्में और साफ बीज चुनें।", "फसल अवशेष हटाएँ और फसल चक्र अपनाएँ।", "पोषण संतुलित रखें; जरूरत से ज्यादा यूरिया न डालें।"],
+        "en": ["Choose resistant varieties and clean seed.", "Clear crop waste and follow crop rotation.", "Keep nutrition balanced. Do not overuse urea."]
+      },
+      "warning": {
+        "hi": "पत्तियों पर धब्बे बढ़ते दिखें तो तुरंत उपाय करें। सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "Act early if spots start to spread. Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Tomato___Bacterial_spot": {
+      "organic": {
+        "hi": ["संक्रमित पत्तियाँ और फल हटाकर नष्ट करें।", "पत्तों को गीला न करें; जड़ के पास सिंचाई करें।", "बीज को गर्म पानी से उपचारित करें।"],
+        "en": ["Remove and destroy infected leaves and fruit.", "Keep leaves dry. Water at the root.", "Treat seed with warm water before sowing."]
+      },
+      "chemical": {
+        "hi": ["तांबा आधारित फफूंदनाशक पर KVK से सलाह लें।", "मात्रा और छिड़काव का अंतर KVK से पुष्टि करें।"],
+        "en": ["Ask your KVK about a copper-based fungicide.", "Confirm the dose and spray gap with your KVK."]
+      },
+      "prevention": {
+        "hi": ["रोग-रहित प्रमाणित बीज लें।", "खेत में फसल अवशेष न छोड़ें।", "फसल चक्र अपनाएँ।"],
+        "en": ["Use certified disease-free seed.", "Do not leave crop waste in the field.", "Follow crop rotation."]
+      },
+      "warning": {
+        "hi": "यह रोग गर्म और नम मौसम में फैलता है। सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "This disease spreads in warm, wet weather. Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Tomato___healthy": {
+      "organic": {
+        "hi": ["पौधा स्वस्थ दिख रहा है; नियमित देखभाल जारी रखें।"],
+        "en": ["The plant looks healthy. Continue normal care."]
+      },
+      "chemical": {
+        "hi": [],
+        "en": []
+      },
+      "prevention": {
+        "hi": ["हफ्ते में एक बार पत्तियों की जाँच करें।", "संतुलित खाद और सही सिंचाई रखें।", "पत्तों को गीला न रहने दें।"],
+        "en": ["Check leaves once a week.", "Keep balanced fertilizer and correct watering.", "Do not let leaves stay wet."]
+      },
+      "warning": {
+        "hi": "अभी कोई बीमारी नहीं दिखी। फिर भी देखभाल जारी रखें। सलाह जानकारी के लिए है।",
+        "en": "No disease is visible now. Keep up the care. Advisory is informational."
+      }
+    },
+    "Potato___Late_blight": {
+      "organic": {
+        "hi": ["संक्रमित पत्तियाँ तोड़कर खेत से दूर नष्ट करें।", "मिट्टी को अधिक गीला न रखें; जड़ के पास सिंचाई करें।", "पौधों के बीच हवा चलने दें।"],
+        "en": ["Remove infected leaves and destroy them away from the field.", "Do not keep soil too wet. Water at the root.", "Let air move between plants."]
+      },
+      "chemical": {
+        "hi": ["बोर्डो मिश्रण 1% या तांबा आधारित फफूंदनाशक का छिड़काव करें।", "मात्रा और समय KVK से पुष्टि करें।"],
+        "en": ["Spray Bordeaux mixture 1% or a copper-based fungicide.", "Confirm dose and timing with your KVK."]
+      },
+      "prevention": {
+        "hi": ["रोग-रहित कंद और प्रतिरोधी किस्में चुनें।", "फसल चक्र अपनाएँ।", "नम मौसम में हफ्ते में एक बार खेत जाँचें।"],
+        "en": ["Use disease-free tubers and resistant varieties.", "Follow crop rotation.", "Check the field once a week in humid weather."]
+      },
+      "warning": {
+        "hi": "यह रोग बहुत तेजी से फैलता है; पड़ोसी खेत को भी बताएँ। सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "This disease spreads very fast. Tell nearby farmers too. Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Potato___Early_blight": {
+      "organic": {
+        "hi": ["संक्रमित नीचे की पत्तियाँ हटाकर नष्ट करें।", "सुबह जड़ के पास सिंचाई करें।", "पौधों के बीच दूरी रखें।"],
+        "en": ["Remove and destroy infected lower leaves.", "Water at the root in the morning.", "Keep spacing between plants."]
+      },
+      "chemical": {
+        "hi": ["मैंकोज़ेब या तांबा आधारित फफूंदनाशक पर KVK से सलाह लें।", "मात्रा KVK से पुष्टि करें।"],
+        "en": ["Ask your KVK about mancozeb or a copper-based fungicide.", "Confirm the dose with your KVK."]
+      },
+      "prevention": {
+        "hi": ["स्वस्थ कंद बोएँ।", "फसल चक्र अपनाएँ।", "संतुलित खाद दें।"],
+        "en": ["Plant healthy tubers.", "Follow crop rotation.", "Give balanced fertilizer."]
+      },
+      "warning": {
+        "hi": "सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Apple___Apple_scab": {
+      "organic": {
+        "hi": ["गिरी हुई पत्तियाँ और फल बटोरकर नष्ट करें।", "छंटाई से हवा और धूप अंदर आने दें।", "पेड़ के नीचे मल्च बदलें।"],
+        "en": ["Collect and destroy fallen leaves and fruit.", "Prune so air and sunlight reach inside.", "Change the mulch under the tree."]
+      },
+      "chemical": {
+        "hi": ["तांबा आधारित फफूंदनाशक या बोर्डो मिश्रण का छिड़काव करें।", "छिड़काव का समय और मात्रा KVK से पूछें।"],
+        "en": ["Spray a copper-based fungicide or Bordeaux mixture.", "Ask your KVK for spray timing and dose."]
+      },
+      "prevention": {
+        "hi": ["प्रतिरोधी किस्में लगाएँ।", "वसंत में नई पत्तियों पर नज़र रखें।", "पेड़ों के बीच दूरी रखें।"],
+        "en": ["Plant resistant varieties.", "Watch new leaves in spring.", "Keep distance between trees."]
+      },
+      "warning": {
+        "hi": "सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    },
+    "Corn_(maize)___Common_rust_": {
+      "organic": {
+        "hi": ["संक्रमित पत्तियाँ हटाकर नष्ट करें।", "संतुलित खाद दें; ज्यादा नाइट्रोजन न डालें।", "सुबह जड़ के पास सिंचाई करें।"],
+        "en": ["Remove and destroy infected leaves.", "Keep fertilizer balanced. Do not overuse nitrogen.", "Water at the root in the morning."]
+      },
+      "chemical": {
+        "hi": ["रोग के लिए सही फफूंदनाशक और मात्रा KVK से पूछें।"],
+        "en": ["Ask your KVK for the right fungicide and dose."]
+      },
+      "prevention": {
+        "hi": ["प्रतिरोधी संकर किस्में बोएँ।", "समय पर बुवाई करें।", "फसल चक्र अपनाएँ।"],
+        "en": ["Sow resistant hybrid varieties.", "Sow at the right time.", "Follow crop rotation."]
+      },
+      "warning": {
+        "hi": "सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+        "en": "Advisory is informational. Ask an agriculture officer for chemical doses."
+      }
+    }
+  },
+  "fallback": {
+    "organic": {
+      "hi": ["संक्रमित पत्तियाँ और फल तोड़कर खेत से दूर दबा दें या जला दें।", "पौधों के बीच हवा चलने दें; पत्ते गीले न रहें।", "सुबह जड़ के पास सिंचाई करें।"],
+      "en": ["Remove infected leaves and fruit. Bury or burn them away from the field.", "Let air move between plants. Keep leaves dry.", "Water at the root in the morning."]
+    },
+    "chemical": {
+      "hi": ["रोग के लिए सही दवा और मात्रा कृषि विज्ञान केंद्र (KVK) से पूछें।", "छिड़काव से पहले लेबल पढ़ें और सुरक्षा का ध्यान रखें।"],
+      "en": ["Ask your KVK for the right medicine and dose.", "Read the label and stay safe before spraying."]
+    },
+    "prevention": {
+      "hi": ["रोग-रहित बीज और प्रतिरोधी किस्में चुनें।", "फसल चक्र अपनाएँ; खेत में फसल अवशेष न छोड़ें।", "हफ्ते में एक बार पत्ते जाँचें।"],
+      "en": ["Use disease-free seed and resistant varieties.", "Follow crop rotation. Do not leave crop waste in the field.", "Check leaves once a week."]
+    },
+    "warning": {
+      "hi": "सलाह जानकारी के लिए है। रसायन की मात्रा के लिए कृषि अधिकारी से पूछें।",
+      "en": "Advisory is informational. Ask an agriculture officer for chemical doses."
+    }
+  }
+}
